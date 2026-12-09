@@ -1,92 +1,49 @@
-# Timber Pallet Quote Calculator
+# Pallet Quoter
 
-A web-based quote calculator for timber pallet businesses. Calculate pricing based on timber type, size, and quantity, while automatically computing board gap spacing.
+Quoting and shop drawings for timber pallet manufacturers in Australia and New Zealand.
 
-## Features
+**Live:** [palletquoter.com](https://palletquoter.com) · **App:** [palletquoter.com/app](https://palletquoter.com/app/index.html)
 
-- **Quote Calculation**: Calculate total cost based on timber type, size, and quantity
-- **Gap Calculation**: Automatically compute spacing between boards for even distribution
-- **Price Management**: Easy-to-use interface for updating timber prices
-- **Responsive Design**: Works on desktop, tablet, and mobile devices
-- **No Database Required**: Uses JSON file for price storage (easy to edit)
+Enter the pallet dimensions and choose your timber. Pallet Quoter costs every board and bearer by the metre at your own rates, applies your labour and markup, and produces a scaled shop drawing and a one-page A4 quote for the customer to approve.
 
-## Getting Started
+It started as an internal tool for a family-run pallet business in Melbourne, where every custom quote was worked out by hand. It is now a public product for other manufacturers.
 
-### Installation
+## What it does
+
+- **Build:** pallet size, top and bottom boards, bearers and leader boards, with board gaps worked out automatically and a live 3D model you can turn and zoom.
+- **Quote:** materials, labour and markup (as a percentage or a dollar amount per pallet), quantity, and GST for Australia (10%) or New Zealand (15%).
+- **Documents:** a customer quote PDF and an internal cost breakdown PDF, each on one A4 page, with the business's logo and a scaled shop drawing.
+- **History and presets:** saved quotes keep their quote numbers; common pallets can be saved as presets.
+- **Prices:** each business keeps its own timber price list.
+- **Works without an account:** everything is stored on the device and works offline after the first visit. An optional account (Supabase) backs up prices and quotes and keeps them in sync across devices.
+
+## Tech
+
+React and Vite, three.js through React Three Fiber for the 3D model, Supabase for optional accounts and sync, Vitest for tests. Installable as a web app.
+
+## Running it
 
 ```bash
 npm install
-```
-
-### Development
-
-```bash
-npm run dev
-```
-
-Open your browser to `http://localhost:5173`
-
-### Build for Production
-
-```bash
+npm run dev      # http://localhost:5173
+npm test         # price, sync and merge tests
 npm run build
 ```
 
-## Usage
+Accounts are optional. To switch them on, copy `.env.example` to `.env.local` and fill in the Supabase values. Without them the app keeps everything on the device.
 
-1. **Generate a Quote**:
-   - Select timber type from dropdown
-   - Choose board size for top decking
-   - Enter number of boards needed
-   - Choose bearer size for stringers
-   - Enter number of bearers needed
-   - Enter pallet width (in mm)
-   - Click "Calculate Quote"
-
-2. **View Results**:
-   - Total quote price (boards + bearers)
-   - Gap size between boards
-   - Itemized breakdown showing boards and bearers separately
-
-3. **Manage Prices** (Admin):
-   - Navigate to Price Editor
-   - Update board and bearer prices inline
-   - Separate pricing for boards and bearers
-   - Add new timber types/sizes
-   - Save changes
-
-## Project Structure
+## Where things are
 
 ```
-src/
-├── components/         # React components
-├── data/              # Timber price data (JSON)
-├── utils/             # Calculation logic
-└── styles/            # CSS styling files
+index.html, src/landing/   Landing page
+app/index.html, src/       The quoting app (components, styles, utils)
+src/utils/calculations.js  Pricing and gap calculations, with tests
+src/sync/                  Optional account sync and merge, with tests
+privacy/                   Privacy page
 ```
 
-## Customization
+`HANDOFF.md` has the full development context, branch state and decisions so far.
 
-### Editing Styles
-All styling is in plain CSS files located in `src/styles/`. Edit these files to customize the appearance.
-
-### Updating Prices
-Edit `src/data/timber-prices.json` directly or use the Price Editor interface.
-
-## Future Enhancements
-
-- Save quote history
-- Export quotes to PDF
-- Customer management
-- AI agent integration
-- Email functionality
-
-## License
+## Licence
 
 Private - For internal business use
-
-## Support
-
-See `IMPLEMENTATION_GUIDE.md` for detailed documentation.
-
-
